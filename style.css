@@ -1,0 +1,118 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #111719;
+  color: #e7ece3;
+  --spark-color: #3B82F6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(53, 70, 62, 0.28), transparent 58%),
+    #111719;
+}
+
+main {
+  position: relative;
+  width: min(100vw, 177.78vh);
+  height: min(100vh, 56.25vw);
+  overflow: hidden;
+  background: #252d28;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
+}
+
+main::before,
+main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+main::before {
+  background:
+    radial-gradient(ellipse at 8% 72%, rgba(48, 29, 21, 0.44), transparent 38%),
+    radial-gradient(ellipse at 96% 34%, rgba(112, 42, 27, 0.24), transparent 32%),
+    radial-gradient(ellipse at 44% 100%, rgba(7, 10, 9, 0.5), transparent 42%);
+  mix-blend-mode: multiply;
+  animation: ash-haze 14s ease-in-out infinite alternate;
+}
+
+main::after {
+  background:
+    radial-gradient(ellipse at center, transparent 52%, rgba(7, 10, 9, 0.5) 100%),
+    linear-gradient(34deg, transparent 48.7%, rgba(224, 211, 176, 0.22) 49.1%, transparent 49.7%) 76% 46% / 240px 210px no-repeat,
+    linear-gradient(126deg, transparent 48.8%, rgba(224, 211, 176, 0.2) 49.2%, transparent 49.8%) 76% 46% / 240px 210px no-repeat,
+    linear-gradient(12deg, transparent 49%, rgba(224, 211, 176, 0.16) 49.4%, transparent 50%) 83% 57% / 150px 135px no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.65;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  filter: contrast(1.08) saturate(0.78) sepia(0.1);
+}
+
+.game-description {
+  position: absolute;
+  top: 7.2%;
+  left: 50%;
+  z-index: 3;
+  width: max-content;
+  max-width: 32%;
+  margin: 0;
+  transform: translateX(-50%);
+  color: #aab5a5;
+  font-size: clamp(5px, 0.62vw, 8px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 0 1px 5px rgba(8, 12, 11, 0.95);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@keyframes ash-haze {
+  from { opacity: 0.55; }
+  to { opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main::before {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
