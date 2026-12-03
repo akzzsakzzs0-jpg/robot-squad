@@ -11,7 +11,7 @@
   font-family: "Segoe UI", Arial, sans-serif;
   background: #111719;
   color: #e7ece3;
-  --spark-color: #3B82F6;
+  --spark-color: #47B8FF;
 }
 
 * {
@@ -78,7 +78,7 @@ canvas {
   outline: none;
   touch-action: none;
   user-select: none;
-  filter: contrast(1.08) saturate(0.78) sepia(0.1);
+  filter: contrast(1.08) saturate(1.05);
 }
 
 .game-description {
@@ -144,9 +144,9 @@ canvas {
   const announcement = document.getElementById("unit-announcement");
   const sparkColor = getComputedStyle(document.documentElement).getPropertyValue("--spark-color").trim() || "#3B82F6";
   const units = [
-    { name: "VANGUARD", role: "ASSAULT // FRONTLINE", ability: "BREACH CHARGE", movement: "BALANCED", speed: 3.2, x: 222, y: 334, startX: 222, startY: 334, color: "#b9d479", number: "01", shape: "heavy", hp: 120, maxHp: 120, energy: 100, maxEnergy: 100, energyCost: 35, abilityCooldown: 0, attackRange: 225, damage: 24, fireRate: .7, attackTimer: 0, moveX: 222, moveY: 334, shield: 0, shieldUntil: 0, dead: false },
+    { name: "VANGUARD", role: "ASSAULT // FRONTLINE", ability: "BREACH CHARGE", movement: "BALANCED", speed: 3.2, x: 222, y: 334, startX: 222, startY: 334, color: "#b8e05a", number: "01", shape: "heavy", hp: 120, maxHp: 120, energy: 100, maxEnergy: 100, energyCost: 35, abilityCooldown: 0, attackRange: 225, damage: 24, fireRate: .7, attackTimer: 0, moveX: 222, moveY: 334, shield: 0, shieldUntil: 0, dead: false },
     { name: "SPARK", role: "SCOUT // RECON", ability: "PULSE SCAN", movement: "HOVER", speed: 5.4, x: 320, y: 492, startX: 320, startY: 492, color: sparkColor, number: "02", shape: "scout", hp: 75, maxHp: 75, energy: 100, maxEnergy: 100, energyCost: 30, abilityCooldown: 0, attackRange: 205, damage: 13, fireRate: .46, attackTimer: 0, moveX: 320, moveY: 492, shield: 0, shieldUntil: 0, dead: false },
-    { name: "BULWARK", role: "DEFENDER // SUPPORT", ability: "AEGIS SHIELD", movement: "TREADS", speed: 2.1, x: 242, y: 550, startX: 242, startY: 550, color: "#c5a873", number: "03", shape: "tank", hp: 180, maxHp: 180, energy: 100, maxEnergy: 100, energyCost: 40, abilityCooldown: 0, attackRange: 185, damage: 22, fireRate: .9, attackTimer: 0, moveX: 242, moveY: 550, shield: 0, shieldUntil: 0, dead: false }
+    { name: "BULWARK", role: "DEFENDER // SUPPORT", ability: "AEGIS SHIELD", movement: "TREADS", speed: 2.1, x: 242, y: 550, startX: 242, startY: 550, color: "#ffb454", number: "03", shape: "tank", hp: 180, maxHp: 180, energy: 100, maxEnergy: 100, energyCost: 40, abilityCooldown: 0, attackRange: 185, damage: 22, fireRate: .9, attackTimer: 0, moveX: 242, moveY: 550, shield: 0, shieldUntil: 0, dead: false }
   ];
   const initialRobotPositions = units.map((unit) => ({ x: unit.x, y: unit.y }));
   const levels = [
@@ -572,7 +572,7 @@ canvas {
     if (isSelected || isHovered) {
       ctx.beginPath();
       ctx.ellipse(x, y + 23, 31, 12, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = isSelected ? "rgba(214, 231, 160, .9)" : "rgba(230, 239, 212, .55)";
+      ctx.strokeStyle = isSelected ? accent : "rgba(230, 239, 212, .55)";
       ctx.lineWidth = isSelected ? 2 : 1;
       ctx.setLineDash(isSelected ? [] : [4, 4]);
       ctx.stroke();
@@ -595,9 +595,9 @@ canvas {
     line(legLeft + 4, 12, legLeft + 4, 20, accent, 2);
     line(legRight + legWidth - 4, 12, legRight + legWidth - 4, 20, accent, 2);
     const bodyWidth = isTank ? 42 : 34;
-    roundedRect(-bodyWidth / 2, -10, bodyWidth, 23, 7, "#626b5b", "#9aa087");
+    roundedRect(-bodyWidth / 2, -10, bodyWidth, 23, 7, accent, "#d7e2c2");
     roundedRect(-bodyWidth / 2 + 4, -7, bodyWidth - 8, 15, 4, "#454e46", "#7d8674");
-    roundedRect(isTank ? -14 : -12, -26, isTank ? 28 : 24, 21, 6, "#737c68", "#b1b59a");
+    roundedRect(isTank ? -14 : -12, -26, isTank ? 28 : 24, 21, 6, accent, "#eef2d8");
     roundedRect(-8, -20, 16, 7, 2, "#202b2a", "#44534a");
     roundedRect(-5, -18, 10, 3, 1, accent, null);
     ctx.beginPath();
